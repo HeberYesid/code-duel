@@ -1,5 +1,7 @@
 # Arquitectura General de Code Duel
 
+> **Estado actual:** el backend ejecuta Python directamente en el host. La integración del ejecutor con Docker y el diagrama que la muestra describen el diseño previsto, no un aislamiento operativo. Docker se usa para PostgreSQL en el arranque local. No expongas el envío de soluciones de terceros mientras no se cumpla el hito H2 del [plan de ejecución segura](../plans/001-ejecucion-segura-y-demo.md).
+
 ¡Acá no hacemos las cosas porque sí, hermano! Cada decisión tiene una base conceptual. 
 Code Duel utiliza una arquitectura de **Monolito Modular** en el backend y una estructura de **SPA Ligera (Single Page Application)** escrita en Vanilla JS en el frontend.
 

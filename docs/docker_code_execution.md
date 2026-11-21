@@ -1,5 +1,7 @@
 # Motor de Ejecución en Docker
 
+> **Diseño previsto, no activo.** El ejecutor que usa hoy el backend lanza Python en el host mediante `ProcessBuilder`. Los controles y el flujo Docker descritos abajo aún no son garantías del sistema. No habilites envíos de terceros hasta verificar el aislamiento del hito H2 del [plan de ejecución segura](../plans/001-ejecucion-segura-y-demo.md).
+
 ¡Llegamos a la joya de la corona! Ejecutar código de extraños en nuestro servidor es **EXTREMADAMENTE PELIGROSO**. Si hacemos esto mal, alguien nos puede hacer un *Fork Bomb*, leer nuestros archivos `.env`, o minar criptomonedas. 
 
 ## El Modelo de Seguridad
