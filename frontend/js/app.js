@@ -36,18 +36,18 @@ function navigateTo(viewName, data) {
         document.getElementById('welcome-username').textContent = username;
 
         dashboardApp.init();
-        dashboardApp.loadDashboard();
+        dashboardApp.loadDashboard().catch(error => console.error('Error al cargar la vista', error));
         // Load challenges when dashboard is opened
         challengesApp.init();
-        challengesApp.loadChallenges();
+        challengesApp.loadChallenges().catch(error => console.error('Error al cargar la vista', error));
     }
 
     if (viewName === 'arena') {
-        matchmakingApp.init();
+        matchmakingApp.init().catch(error => console.error('Error al cargar la vista', error));
     }
 
     if (viewName === 'duel' && data) {
-        duelApp.init(data);
+        duelApp.init(data).catch(error => console.error('Error al cargar la vista', error));
     }
 
     if (viewName !== 'dashboard') {
