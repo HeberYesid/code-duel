@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/lib/stomp.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js" integrity="sha384-pHG02SG8pId94Np3AbPmBEJ1yPqaH0IkJGLSNGXYmuGhkazT8Lr/57WYpbkGjJtu" crossorigin="anonymous"></script>
 </head>
 <body>
     <!-- Auth View -->
@@ -155,7 +155,7 @@
                 <div class="empty-state">No notifications yet.</div>
             </div>
         </aside>
-        <div id="notifications-backdrop" class="notifications-backdrop" onclick="dashboardApp.closeNotifications()"></div>
+        <button type="button" aria-label="Cerrar notificaciones" id="notifications-backdrop" class="notifications-backdrop" onclick="dashboardApp.closeNotifications()"></button>
     </div>
 
     <!-- Arena View (Phase 4: Matchmaking) -->
@@ -288,7 +288,7 @@
         <div class="end-modal-overlay" id="duel-end-overlay" style="display:none;">
             <div class="end-modal" id="duel-end-modal">
                 <div class="end-modal-icon" id="end-modal-icon"></div>
-                <h2 class="end-modal-title" id="end-modal-title"></h2>
+                <h2 class="end-modal-title" id="end-modal-title">Fin del duelo</h2>
                 <p class="end-modal-reason" id="end-modal-reason"></p>
                 <div class="end-modal-scores" id="end-modal-scores"></div>
                 <button class="btn-primary" onclick="duelApp.goToDashboard()">Back to Dashboard</button>

@@ -686,6 +686,9 @@ body::before {
 }
 
 .notifications-backdrop {
+    border: 0;
+    padding: 0;
+    visibility: hidden;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.45);
@@ -696,6 +699,7 @@ body::before {
 }
 
 .notifications-backdrop.active {
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
 }

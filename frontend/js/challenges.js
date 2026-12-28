@@ -14,7 +14,7 @@ const challengesApp = {
         
         if (this.filterSelect) {
             this.filterSelect.addEventListener('change', (e) => {
-                this.loadChallenges(e.target.value);
+                this.loadChallenges(e.target.value).catch(error => console.error('Error al cargar la vista', error));
             });
         }
 
