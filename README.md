@@ -1,15 +1,16 @@
-# Code Duel - Plataforma de Duelos de Programación
+# Code Duel · Retos de programación en tiempo real
 
-¡Bienvenido a **Code Duel**! Una plataforma diseñada para aprender y competir resolviendo retos de programación en tiempo real. Este proyecto usa Vanilla JS, CSS puro y un backend modular en Spring Boot.
+Dos participantes se emparejan para resolver un reto. El backend de Spring Boot separa la búsqueda de rival del ciclo de vida del duelo.
 
-## Estado actual y limitación importante
+[Emparejamiento](backend/src/main/java/com/codeduel/backend/service/MatchmakingService.java) · [Estado del duelo](backend/src/main/java/com/codeduel/backend/service/DuelService.java)
 
-El flujo de ejecución de código **todavía ejecuta Python directamente en el host** mediante `ProcessBuilder` (`backend/.../CodeExecutionService.java`). Aunque existen documentación y configuración relacionadas con Docker, el sandbox aislado aún no está completado. No expongas submissions a Internet ni presentes el proyecto como ejecución segura hasta terminar `plans/001-ejecucion-segura-y-demo.md`, especialmente H2.
+**Solo para pruebas locales con código de confianza.** El ejecutor actual inicia Python directamente en el equipo anfitrión. No expongas el envío de soluciones a Internet.
+
+[Estado del aislamiento del ejecutor](plans/001-ejecucion-segura-y-demo.md) · [Implementación actual](backend/src/main/java/com/codeduel/backend/service/CodeExecutionService.java)
 
 ## 📚 Documentación
 
-Hemos preparado una documentación exhaustiva para que entiendas el **PORQUÉ** detrás de cada decisión, no solo el cómo. 
-Si vas a tocar este código, primero lee y entiende los conceptos. La arquitectura es sagrada.
+Para seguir un duelo de principio a fin, empieza por el diseño general y continúa con la API y el cliente. El documento sobre Docker describe el aislamiento previsto.
 
 - [Arquitectura General](docs/arquitectura.md): Visión global del sistema, monolito modular y decisiones de diseño.
 - [Backend (Spring Boot)](docs/backend.md): Detalles de la API REST, seguridad JWT, manejo de errores y estructura de paquetes.
@@ -46,6 +47,3 @@ Requisitos locales: JDK 17 (versión objetivo del `pom.xml`), Maven y Docker con
 - **Backend:** Java 17, Spring Boot 3.2.5, Spring Security (JWT), Spring Data JPA, Flyway.
 - **Frontend:** HTML5, CSS3, JavaScript (Vanilla ES6+), Monaco Editor.
 - **Infraestructura:** Docker para PostgreSQL. El ejecutor Python actual no está aislado.
-
----
-*Construido con pasión, enfoque en los fundamentos y cero magia negra.*
