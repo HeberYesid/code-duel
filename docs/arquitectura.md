@@ -1,6 +1,6 @@
 # Arquitectura General de Code Duel
 
-> **Estado actual:** el backend ejecuta Python directamente en el host. La integración del ejecutor con Docker y el diagrama que la muestra describen el diseño previsto, no un aislamiento operativo. Docker se usa para PostgreSQL en el arranque local. No expongas el envío de soluciones de terceros mientras no se cumpla el hito H2 del [plan de ejecución segura](../plans/001-ejecucion-segura-y-demo.md).
+> **Estado actual:** el backend ejecuta Python directamente en el host. El documento del ejecutor en Docker describe el aislamiento previsto. Docker se usa para PostgreSQL en el arranque local. No expongas el envío de soluciones de terceros mientras no se cumpla el hito H2 del [plan de ejecución segura](../plans/001-ejecucion-segura-y-demo.md).
 
 ¡Acá no hacemos las cosas porque sí, hermano! Cada decisión tiene una base conceptual. 
 Code Duel utiliza una arquitectura de **Monolito Modular** en el backend y una estructura de **SPA Ligera (Single Page Application)** escrita en Vanilla JS en el frontend.
@@ -9,41 +9,24 @@ Code Duel utiliza una arquitectura de **Monolito Modular** en el backend y una e
 
 Muchos se vuelven locos intentando meter microservicios desde el día uno sin entender los costos operativos. Nosotros elegimos un **Monolito Modular**. 
 - **Simplicidad de despliegue:** Un solo `.jar` corre toda la API.
-- **Baja latencia:** Las llamadas entre el motor de ejecución, matchmaking y base de datos ocurren en memoria.
+- **Baja latencia:** Los servicios Java se llaman dentro del mismo proceso.
 - **Separación lógica:** Organizamos el código por dominio (Auth, Challenges, Submissions, Duels), de modo que si mañana necesitamos separar el motor de ejecución a un worker en Python, las fronteras ya están definidas en el código Java.
 
 ## Componentes del Sistema
 
-1. **Frontend (Capa de Presentación):** 
-   Consiste en archivos estáticos servidos desde cualquier CDN o servidor web. Se comunica exclusivamente mediante HTTP/REST (y posteriormente WebSockets) con el Backend.
+1. **Frontend (Capa de Presentación):** Archivos estáticos que usan HTTP/REST y WebSocket con STOMP para recibir eventos del duelo.
+2. **Backend (API + Orquestador):** La aplicación Spring Boot gestiona autenticación con JWT, retos, emparejamiento, duelos y envíos.
+3. **Base de Datos Relacional (PostgreSQL):** Docker Compose levanta la base local. Flyway aplica las migraciones y JPA accede a los datos.
+4. **Ejecutor local:** `CodeExecutionService` inicia Python en el equipo anfitrión para evaluar código propio y de confianza. Consulta el [diseño previsto en Docker](docker_code_execution.md) para el aislamiento pendiente.
 
-2. **Backend (API + Orquestador):**
-   La aplicación Spring Boot maneja:
-   - Identidad y Sesiones (JWT stateless).
-   - Catálogo de problemas y validación de reglas de negocio.
-   - Interacción con la API local de Docker para levantar contenedores de ejecución.
-
-3. **Base de Datos Relacional (PostgreSQL):**
-   Manejada de forma estricta mediante **Flyway**. Las migraciones son la única fuente de la verdad. NUNCA se usa `spring.jpa.hibernate.ddl-auto=update` en producción. 
-
-4. **Entorno Aislado (Docker Daemon):**
-   El servidor donde corra el backend debe tener el daemon de Docker accesible. Es responsable de ejecutar código inseguro de los usuarios.
-
-## Diagrama C4 (Nivel Contexto)
+## Diagrama del sistema actual
 
 ```mermaid
-C4Context
-    title Diagrama de Contexto de Sistema para Code Duel
-
-    Person(user, "Estudiante/Programador", "Usuario que resuelve retos y compite.")
-    System(code_duel, "Code Duel Platform", "Plataforma de duelos y práctica de programación.")
-    
-    System_Ext(docker_daemon, "Docker Daemon", "Motor de contenedores que ejecuta código inseguro.")
-    SystemDb(postgres, "PostgreSQL", "Almacena usuarios, retos, casos de prueba y submissions.")
-
-    Rel(user, code_duel, "Accede a la UI web y envía código", "HTTPS/WSS")
-    Rel(code_duel, postgres, "Lee/Escribe datos relacionales", "JDBC")
-    Rel(code_duel, docker_daemon, "Orquesta contenedores efímeros", "CLI/ProcessBuilder")
+flowchart LR
+    UI["Cliente web local"] -->|"REST y STOMP"| API["Spring Boot"]
+    API --> DB["PostgreSQL"]
+    API --> EXEC["CodeExecutionService"]
+    EXEC --> PY["Python en el anfitrión"]
 ```
 
 ## Patrones Aplicados
